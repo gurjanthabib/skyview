@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skyview weather</title>
+<meta name="description" content="A 3D weather forecast that shows the coming sky over your real landscape and explains it in simple English.">
+<meta name="theme-color" content="#0c1822">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Skyview">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1822'/%3E%3Ccircle cx='20' cy='12' r='6' fill='%23ffd27a'/%3E%3Cpath d='M9 25a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9z' fill='%23dfe9f1'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DNIqoUqQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-cU5qL9gq.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" tabindex="0" role="img" aria-label="3D view of the weather. Drag to look around, scroll to rise or descend."></canvas>
+  <div id="shade"></div>
+  <header>
+    <form id="search" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="Search any city or village" aria-label="Search any city or village" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" enterkeyhint="search">
+      <button type="button" id="locate" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button>
+      <ul id="results" role="listbox" hidden></ul>
+    </form>
+  </header>
+  <section id="now" aria-live="polite">
+    <h1 id="place"></h1>
+    <p id="moment"></p>
+    <p id="temp"></p>
+    <p id="word"></p>
+    <p id="say"></p>
+  </section>
+  <div id="pin" hidden><span></span></div>
+  <div id="tools">
+    <span id="look"></span>
+    <button type="button" id="in" aria-label="Go lower" title="Go lower"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+    <button type="button" id="out" aria-label="Go higher" title="Go higher"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    <button type="button" id="home" aria-label="Reset the view" title="Reset the view"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.3-5.200M5 4.5V9h4.5"/></svg></button>
+  </div>
+  <div id="busy"><p id="stageText">Starting</p><div id="bar"><i></i></div></div>
+</div>
+<section id="time" aria-label="Time">
+  <button type="button" id="play" aria-label="Play the week"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5l11 7-11 7z"/></svg></button>
+  <button type="button" id="goNow">Now</button>
+  <div id="track" tabindex="0" role="slider" aria-label="Forecast time" aria-valuemin="0" aria-valuemax="168" aria-valuenow="0"><svg id="chart" aria-hidden="true"></svg><div id="tip" hidden></div></div>
+</section>
+<main id="panel">
+  <div id="alert" hidden></div>
+  <section><h2>What is coming</h2><ol id="events"></ol></section>
+  <section><h2>Next 7 days</h2><ol id="days"></ol></section>
+  <section><h2 id="detailH">Right now in detail</h2><dl id="details"></dl></section>
+  <section id="trust"><h2>How sure is this forecast?</h2><p id="sure"></p><div id="models"></div><div id="record"></div></section>
+  <section><details id="tableBox"><summary>Hourly table</summary><div class="scroll"><table id="table"></table></div></details></section>
+  <footer>
+    <div id="unitRow" role="group" aria-label="Units"><button type="button" data-u="0">°C, km/h</button><button type="button" data-u="1">°F, mph</button></div>
+    <p>For storms, floods and other dangers, always follow your national weather service.</p>
+    <p>Forecast data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Station reports by <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a>. Air quality by <a href="https://atmosphere.copernicus.eu/">Copernicus CAMS</a>. Land picture: <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017). Heights: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>. Night lights: <a href="https://earthdata.nasa.gov/gibs">NASA GIBS</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
